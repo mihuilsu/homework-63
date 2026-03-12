@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — Express Auth App</title>
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body class="theme-<%= currentTheme %>">
+  <nav class="navbar">
+    <a class="nav-brand" href="/">⚡ ExpressAuth</a>
+    <div class="nav-links">
+      <% if (user) { %>
+        <a href="/dashboard">Dashboard</a>
+        <button class="btn btn-outline" id="logoutBtn">Logout</button>
+      <% } else { %>
+        <a href="/login">Login</a>
+        <a class="btn btn-primary" href="/register">Sign Up</a>
+      <% } %>
+    </div>
+  </nav>
+
+  <main class="themes-page">
+    <div class="themes-header">
+      <h1>🎨 Choose Your Theme</h1>
+      <p>Your preference is saved in a cookie and persists across sessions.</p>
+    </div>
+
+    <div class="themes-grid">
+      <% themes.forEach(function(theme) { %>
+        <button
+          class="theme-card <%= currentTheme === theme ? 'active' : '' %> theme-preview-<%= theme %>"
+          data-theme="<%= theme %>"
+        >
+          <div class="theme-swatch"></div>
+          <span class="theme-name"><%= theme.charAt(0).toUpperCase() + theme.slice(1) %></span>
+          <% if (currentTheme === theme) { %>
+            <span class="theme-badge">✓ Active</span>
+          <% } %>
+        </button>
+      <% }); %>
+    </div>
+
+    <div id="themeStatus" class="alert" style="display:none;"></div>
+  </main>
+
+  <footer class="footer">
+    <p>Built with Express.js, JWT, and cookie-parser</p>
+  </footer>
+
+  <script src="/scripts/main.js"></script>
+  <script src="/scripts/themes.js"></script>
+</body>
+</html>

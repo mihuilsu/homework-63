@@ -1,0 +1,63 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title #{title} — Express Auth App
+    link(rel="icon" href="/favicon.ico")
+    link(rel="stylesheet" href="/styles/main.css")
+  body(class=`theme-${theme}`)
+    nav.navbar
+      a.nav-brand(href="/") ⚡ ExpressAuth
+      .nav-links
+        a(href="/themes") Themes
+        span.nav-user Hello, #{user.username}!
+        button.btn.btn-outline#logoutBtn Logout
+
+    main.dashboard
+      .dashboard-header
+        h1 Dashboard
+        p.subtitle Your personal command centre
+
+      .stats-grid
+        .stat-card
+          .stat-icon 👤
+          .stat-info
+            h3 Username
+            p= user.username
+        .stat-card
+          .stat-icon 🔑
+          .stat-info
+            h3 User ID
+            p= user.id
+        .stat-card
+          .stat-icon 🎨
+          .stat-info
+            h3 Current Theme
+            p= theme
+        .stat-card
+          .stat-icon ✅
+          .stat-info
+            h3 Status
+            p Authenticated
+
+      .dashboard-actions
+        h2 Quick Actions
+        .action-grid
+          a.action-card(href="/themes")
+            span.action-icon 🎨
+            span Change Theme
+          button.action-card#logoutAction
+            span.action-icon 🚪
+            span Logout
+          a.action-card(href="/api/protected/profile" target="_blank")
+            span.action-icon 📋
+            span View Profile API
+          a.action-card(href="/api/protected/dashboard" target="_blank")
+            span.action-icon 📊
+            span Dashboard API
+
+    footer.footer
+      p Built with Express.js, JWT, and cookie-parser
+
+    script(src="/scripts/main.js")

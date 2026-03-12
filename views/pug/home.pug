@@ -1,0 +1,55 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title #{title} — Express Auth App
+    link(rel="icon" href="/favicon.ico")
+    link(rel="stylesheet" href="/styles/main.css")
+  body(class=`theme-${theme}`)
+    nav.navbar
+      a.nav-brand(href="/") ⚡ ExpressAuth
+      .nav-links
+        a(href="/themes") Themes
+        if user
+          a(href="/dashboard") Dashboard
+          button.btn.btn-outline#logoutBtn Logout
+        else
+          a(href="/login") Login
+          a.btn.btn-primary(href="/register") Sign Up
+
+    main.hero
+      .hero-content
+        h1.hero-title Welcome to Express Auth
+        p.hero-subtitle
+          | A modern Node.js server with JWT authentication,&nbsp;
+          | cookie-based theme preferences, and PUG/EJS templating.
+        .hero-actions
+          if user
+            a.btn.btn-primary(href="/dashboard") Go to Dashboard
+          else
+            a.btn.btn-primary(href="/register") Get Started
+            a.btn.btn-outline(href="/login") Sign In
+
+      .feature-grid
+        .feature-card
+          .feature-icon 🔐
+          h3 JWT Auth
+          p Secure token-based authentication stored in httpOnly cookies.
+        .feature-card
+          .feature-icon 🍪
+          h3 Cookie Themes
+          p Persistent theme preferences saved across sessions via cookies.
+        .feature-card
+          .feature-icon 🎨
+          h3 PUG & EJS
+          p Server-side rendering with two popular templating engines.
+        .feature-card
+          .feature-icon 🛡️
+          h3 Protected Routes
+          p Middleware-guarded endpoints that require valid JWT tokens.
+
+    footer.footer
+      p Built with Express.js, JWT, and cookie-parser
+
+    script(src="/scripts/main.js")
